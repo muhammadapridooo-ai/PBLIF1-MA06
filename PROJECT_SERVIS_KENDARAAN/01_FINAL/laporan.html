@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laporan Servis - Aplikasi Servis Kendaraan</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/laporan.css">
+
+    <style>
+        /* Gaya filter laporan */
+        .report-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .report-filter select,
+        .report-filter input[type="date"] {
+            padding: 8px 10px;
+            border: 1px solid #cfd6dd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .report-filter button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #243f5a;
+            color: #ffffff;
+            font-size: 14px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="brand">
+            <img src="assets/logo.jpg" alt="Logo">
+            <h2>Aplikasi Pencatatan Servis Kendaraan Pribadi</h2>
+        </div>
+
+        <div class="header-right">
+            <input type="text" placeholder="Cari kendaraan, servis, bengkel...">
+
+            <div class="user-menu" id="userName">
+                Nama Pengguna ▾
+            </div>
+        </div>
+
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+
+                <a href="pengelolaan.html">
+                    Pengelolaan Data
+                </a>
+
+                <a href="laporan.html" class="active">
+                    Laporan
+                </a>
+
+                <a href="index.html" id="logoutButton">
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+
+            <p class="breadcrumb">
+                Beranda &gt; Laporan
+            </p>
+
+            <h1>Laporan Servis Kendaraan</h1>
+
+            <!-- FILTER LAPORAN -->
+            <section class="report-section">
+
+                <h2>Filter Laporan</h2>
+
+                <div class="report-filter">
+                    <select id="filterVehicle">
+                        <option value="">Semua Kendaraan</option>
+                    </select>
+
+                    <label for="startDate">Dari tanggal:</label>
+                    <input type="date" id="startDate">
+
+                    <label for="endDate">Sampai tanggal:</label>
+                    <input type="date" id="endDate">
+
+                    <button type="button" id="clearFilters">Reset Filter</button>
+                </div>
+
+            </section>
+
+            <!-- RINGKASAN LAPORAN -->
+            <section class="report-cards">
+
+                <div class="report-card">
+                    <h3>Total Biaya Servis</h3>
+                    <p id="totalCost">Rp 0</p>
+                </div>
+
+                <div class="report-card">
+                    <h3>Jumlah Transaksi Servis</h3>
+                    <p id="totalTransactions">0</p>
+                </div>
+
+                <div class="report-card">
+                    <h3>Jumlah Kendaraan</h3>
+                    <p id="totalVehicles">0</p>
+                </div>
+
+            </section>
+
+            <!-- RINGKASAN BERDASARKAN PERIODE -->
+            <section class="report-section">
+
+                <h2>Ringkasan Servis Berdasarkan Periode</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Periode</th>
+                                <th>Jumlah Servis</th>
+                                <th>Total Biaya</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="periodSummaryBody">
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- RINGKASAN BERDASARKAN KENDARAAN -->
+            <section class="report-section">
+
+                <h2>Ringkasan Berdasarkan Kendaraan</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>No. Polisi</th>
+                                <th>Merk / Tipe</th>
+                                <th>Jumlah Servis</th>
+                                <th>Total Biaya</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="vehicleSummaryBody">
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- RINGKASAN BERDASARKAN JENIS SERVIS -->
+            <section class="report-section">
+
+                <h2>Ringkasan Berdasarkan Jenis Servis</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Jenis Servis</th>
+                                <th>Jumlah Transaksi</th>
+                                <th>Total Biaya</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="serviceSummaryBody">
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/laporan.js"></script>
+
+</body>
+</html>
